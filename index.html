@@ -31,7 +31,7 @@ body{position:fixed;inset:0;width:100%;
   background:radial-gradient(130% 90% at 50% 45%,transparent 38%,rgba(0,0,0,.62) 100%)}
 .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-#fx{position:fixed;inset:0;z-index:6;pointer-events:none;display:block;width:100%;height:100%}
+#fx{position:fixed;inset:0;z-index:4;pointer-events:none;display:block;width:100%;height:100%}
 
 /* progress hairline */
 #prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:9;background:linear-gradient(90deg,rgba(232,196,121,.0),var(--gold));
@@ -54,7 +54,7 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:.98;letter-spacing:-.
   filter:drop-shadow(0 0 34px rgba(232,196,121,.22))}
 h2{font-size:clamp(34px,10.4vw,46px)}
 h2 em{font-style:italic;color:var(--gold-soft)}
-p{font-size:15.5px;line-height:1.62;color:var(--muted);margin:16px 0 0;max-width:31ch}
+p{font-size:15.5px;line-height:1.62;color:#a49d95;margin:16px 0 0;max-width:31ch}
 p strong{color:rgba(247,240,231,.9);font-weight:500}
 .big{font-family:var(--serif);font-size:clamp(26px,7.6vw,34px);line-height:1.18;color:var(--cream);margin:14px 0 0;max-width:22ch}
 .small{font-size:12px;letter-spacing:.02em;color:rgba(247,240,231,.42);margin:14px 0 0}
@@ -80,10 +80,59 @@ p strong{color:rgba(247,240,231,.9);font-weight:500}
 @keyframes fadein{to{opacity:1}}
 
 /* scene 0 */
-#s0 .halo{position:absolute;width:min(78vw,340px);aspect-ratio:1;border-radius:50%;
-  border:1px solid rgba(232,196,121,.16);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-#s0 .halo::after{content:"";position:absolute;inset:-14%;border-radius:50%;
-  border:1px solid rgba(232,196,121,.07);animation:breathe 6s ease-in-out infinite}
+#s0{overflow:hidden;justify-content:center}
+#s0 .halo{position:absolute;width:min(92vw,400px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(232,196,121,.10);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+#s0 .halo::after{content:"";position:absolute;inset:-13%;border-radius:50%;
+  border:1px solid rgba(232,196,121,.055);animation:breathe 7s ease-in-out infinite}
+#s0 .aurora{position:absolute;inset:-16%;pointer-events:none;z-index:0;overflow:hidden}
+#s0 .aurora i{position:absolute;display:block;border-radius:50%;filter:blur(40px);opacity:.62;
+  animation:drift 26s ease-in-out infinite alternate}
+#s0 .aurora i:nth-child(1){width:74%;aspect-ratio:1;left:-16%;top:6%;
+  background:radial-gradient(circle,rgba(232,196,121,.30),transparent 68%)}
+#s0 .aurora i:nth-child(2){width:62%;aspect-ratio:1;right:-14%;top:24%;animation-duration:34s;animation-delay:-9s;
+  background:radial-gradient(circle,rgba(231,143,164,.20),transparent 66%)}
+#s0 .aurora i:nth-child(3){width:88%;aspect-ratio:1;left:4%;bottom:-22%;animation-duration:41s;animation-delay:-16s;
+  background:radial-gradient(circle,rgba(255,214,150,.17),transparent 70%)}
+@keyframes drift{from{transform:translate3d(-6%,-4%,0) scale(.92)}to{transform:translate3d(8%,6%,0) scale(1.14)}}
+#s0 .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#s0 .petals span{position:absolute;bottom:-6%;width:10px;height:13px;opacity:0;
+  border-radius:62% 38% 58% 42%/62% 58% 42% 38%;
+  background:linear-gradient(160deg,rgba(255,240,214,.95),rgba(232,196,121,.28));
+  animation:petal 17s linear infinite}
+#s0 .petals span:nth-child(1){left:8%;animation-duration:19s;animation-delay:-1s}
+#s0 .petals span:nth-child(2){left:19%;animation-duration:15s;animation-delay:-6s;width:7px;height:10px}
+#s0 .petals span:nth-child(3){left:31%;animation-duration:22s;animation-delay:-11s}
+#s0 .petals span:nth-child(4){left:44%;animation-duration:16s;animation-delay:-3s;width:9px;height:12px}
+#s0 .petals span:nth-child(5){left:57%;animation-duration:20s;animation-delay:-14s}
+#s0 .petals span:nth-child(6){left:68%;animation-duration:14s;animation-delay:-8s;width:7px;height:10px}
+#s0 .petals span:nth-child(7){left:79%;animation-duration:23s;animation-delay:-17s}
+#s0 .petals span:nth-child(8){left:88%;animation-duration:18s;animation-delay:-5s;width:9px;height:12px}
+#s0 .petals span:nth-child(9){left:26%;animation-duration:26s;animation-delay:-20s;width:6px;height:9px}
+@keyframes petal{
+  0%{transform:translate3d(0,0,0) rotate(0);opacity:0}
+  10%{opacity:.8}
+  65%{opacity:.5}
+  100%{transform:translate3d(26px,-112dvh,0) rotate(220deg);opacity:0}
+}
+.namewrap{position:relative;display:grid;place-items:center;width:min(92vw,370px);aspect-ratio:1;margin-top:2px}
+.s0ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.s0ring circle{fill:none;stroke-width:.9}
+.s0ring .r1{stroke:rgba(232,196,121,.58);stroke-dasharray:943;stroke-dashoffset:943;
+  animation:draw 2.4s cubic-bezier(.32,.8,.2,1) .2s forwards}
+.s0ring .r2{stroke:rgba(232,196,121,.15);stroke-dasharray:824;stroke-dashoffset:824;
+  animation:draw 2.6s cubic-bezier(.32,.8,.2,1) .55s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.s0-name{position:relative;z-index:1;font-size:clamp(84px,27vw,128px);
+  animation:nameIn 1.8s cubic-bezier(.16,.84,.24,1) .15s both}
+@keyframes nameIn{
+  from{opacity:0;transform:translateY(24px) scale(.97);letter-spacing:.05em;
+       filter:blur(14px) drop-shadow(0 0 34px rgba(232,196,121,.22))}
+  to{opacity:1;transform:translateY(0) scale(1);letter-spacing:-.012em;
+     filter:blur(0) drop-shadow(0 0 34px rgba(232,196,121,.22))}
+}
+.s0-eyebrow{position:relative;z-index:1;margin-bottom:26px}
+.s0-date{position:relative;z-index:1;margin-top:26px;color:rgba(232,196,121,.6)}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:.4}}
 .openring{width:76px;height:76px;border-radius:50%;border:1px solid rgba(232,196,121,.45);
   display:grid;place-items:center;margin-top:30px;position:relative;background:rgba(232,196,121,.06)}
@@ -93,7 +142,7 @@ p strong{color:rgba(247,240,231,.9);font-weight:500}
 .openring span{font-size:10px;letter-spacing:.3em;color:var(--gold-soft);text-transform:uppercase}
 
 /* cake */
-.cakewrap{position:relative;margin-top:6px;width:min(78vw,300px)}
+.cakewrap{position:relative;margin-top:6px;width:min(78vw,300px);width:min(78vw,300px,46dvh)}
 .cake{width:100%;height:auto;display:block;overflow:visible}
 .flame{transform-origin:50% 100%;animation:flick 1.5s ease-in-out infinite}
 .flame:nth-of-type(2){animation-delay:.3s}.flame:nth-of-type(3){animation-delay:.6s}
@@ -147,7 +196,7 @@ p strong{color:rgba(247,240,231,.9);font-weight:500}
   background:rgba(0,0,0,.42);border:1px solid rgba(247,240,231,.2);padding:5px 9px;border-radius:2px;backdrop-filter:blur(4px)}
 
 /* constellation */
-.skybox{position:relative;width:100%;height:min(52vh,380px);margin-top:6px}
+.skybox{position:relative;width:100%;height:min(52vh,380px);height:min(52dvh,380px);margin-top:6px}
 .star{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;background:none;border:0;padding:0;cursor:pointer}
 .star::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;
   background:#fff8e6;box-shadow:0 0 12px 4px rgba(255,238,200,.8),0 0 30px 11px rgba(232,196,121,.38);
@@ -159,9 +208,9 @@ p strong{color:rgba(247,240,231,.9);font-weight:500}
 .star.done::after{opacity:0}
 .line{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);
   width:min(86%,330px);padding:16px 18px;border-radius:12px;font-size:13.5px;line-height:1.55;
-  color:rgba(247,240,231,.94);background:rgba(14,11,18,.86);border:1px solid rgba(232,196,121,.22);
+  color:rgba(247,240,231,.94);background:rgba(14,11,18,.95);border:1px solid rgba(232,196,121,.22);box-shadow:0 18px 40px -12px rgba(0,0,0,.9);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;
-  transition:opacity .45s,transform .45s;z-index:2}
+  transition:opacity .45s,transform .45s;z-index:7}
 .line.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
 /* finale */
@@ -180,6 +229,7 @@ html.static *,html.static *::before,html.static *::after{animation:none!importan
 html.static .rv,html.static .hb span,html.static .ilu,html.static .line{opacity:1!important;transform:none!important}
 html.static .rose .petal{transform:scale(1)!important;opacity:1!important}
 html.static #prog{width:100%!important}
+html.static .s0ring circle{stroke-dashoffset:0!important}
 
 /* letter */
 .scene.scroll{justify-content:flex-start}
@@ -197,15 +247,33 @@ html.static #prog{width:100%!important}
 .letter .sign{font-family:var(--serif);font-size:17px;color:var(--gold-soft);margin-top:28px;text-align:right}
 .scrollhint{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,240,231,.35);margin-top:24px}
 @media (max-height:720px){
-  .frame{max-width:min(74vw,268px)}
-  .big{font-size:clamp(22px,6.4vw,28px);margin-top:10px}
-  h2{font-size:clamp(29px,9vw,38px)}
-  p{font-size:14.5px;margin-top:12px}
-  .btn{margin-top:22px;padding:13px 24px;font-size:11.5px}
+  .frame{max-width:min(74vw,268px,50vh);max-width:min(74vw,268px,50dvh)}
+  .big{font-size:clamp(21px,6vw,27px);margin-top:9px}
+  h2{font-size:clamp(27px,8.4vw,35px)}
+  p{font-size:14.5px;margin-top:11px}
+  .btn{margin-top:18px;padding:12px 22px;font-size:11.5px}
   .rosewrap{width:min(34vw,120px)}
-  .skybox{height:min(44vh,300px)}
-  .eyebrow{margin-bottom:12px}
-  .card{max-width:148px}
+  .skybox{height:min(44vh,300px);height:min(44dvh,300px)}
+  .eyebrow{margin-bottom:11px}
+  .card{max-width:140px}
+  .cakewrap{width:min(72vw,280px,42vh);width:min(72vw,280px,42dvh)}
+  .meter{height:20px;margin-top:14px}
+}
+@media (max-height:600px){
+  :root{--pad-t:calc(env(safe-area-inset-top) + 26px);--pad-b:calc(env(safe-area-inset-bottom) + 22px)}
+  .cakewrap{width:min(66vw,240px,38vh);width:min(66vw,240px,38dvh)}
+  .meter{height:15px;margin-top:9px}
+  .big{font-size:clamp(18px,5.4vw,23px);margin-top:7px}
+  p{font-size:13.5px;margin-top:9px}
+  h2{font-size:clamp(24px,7.6vw,30px)}
+  .btn{margin-top:12px;padding:10px 20px;font-size:11px}
+  .small{margin-top:9px;font-size:11px}
+  .skybox{height:min(40vh,240px);height:min(40dvh,240px)}
+  .card{max-width:124px}
+  .frame{max-width:min(64vw,240px,36vh);max-width:min(64vw,240px,36dvh)}
+  .eyebrow{margin-bottom:9px;font-size:9px}
+  .rosewrap{width:min(30vw,100px)}
+  .scrollhint{margin-top:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -217,17 +285,24 @@ html.static #prog{width:100%!important}
 <div class="grain"></div>
 <canvas id="fx"></canvas>
 <div id="prog"></div>
-</body>
-</html>
+
 <main id="deck">
 
 <section class="scene" id="s0">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="petals"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="halo"></div>
   <div class="wrap">
-    <p class="eyebrow rv">For Rose</p>
-    <h1 class="rose-word rv d1">Rose</h1>
-    <p class="rv d3" style="margin-top:22px">Headphones on. It's better that way.</p>
+    <p class="eyebrow s0-eyebrow rv">For Rose</p>
+    <div class="namewrap">
+      <svg class="s0ring" viewBox="0 0 320 320" aria-hidden="true">
+        <circle class="r1" cx="160" cy="160" r="150"></circle>
+        <circle class="r2" cx="160" cy="160" r="131"></circle>
+      </svg>
+      <h1 class="rose-word s0-name">Rose</h1>
+    </div>
     <button class="openring rv d4" id="openBtn" aria-label="Open"><span>Open</span></button>
+    <p class="date s0-date rv d5">17 December</p>
   </div>
 </section>
 
@@ -326,7 +401,7 @@ html.static #prog{width:100%!important}
 
 <section class="scene" id="s5">
   <div class="wrap">
-    <div class="frame rv" style="max-width:300px">
+    <div class="frame rv">
       <img src="p1.jpg" alt="Us at night">
     </div>
     <p class="rv d2" style="margin-top:26px">And this one, because you look at me like that and I forget what I was saying.</p>
@@ -349,14 +424,15 @@ html.static #prog{width:100%!important}
     <div class="letter">
       <p class="lhead">Happy birthday, Rose</p>
       <p class="ldate">17 December 2026</p>
-      <p class="lp">It's your birthday, and I wanted to say this properly, not in a message you'd scroll past.</p>
-      <p class="lp">We've been together since 20 January 2023. I'm not good with dates, but I know that one. Everything since then has had you in it, and that's the part I count.</p>
-      <p class="lp">You're the first person I tell things to. The good ones before I've told anyone else, and the bad ones once I stop pretending they're small. I don't do that with anyone else, and I don't want to.</p>
-      <p class="pull">You're not something good that happened to me. You're where I come back to.</p>
-      <p class="lp">What I want for you this year is small and specific. Enough sleep. More laughing than last year. One day a week where nothing is asked of you. I'd like to be the one you spend it with.</p>
-      <p class="lp">If there's ever something you're carrying alone, you don't have to. Not because I'll fix it. Because I'll stay there with you while you carry it.</p>
-      <p class="pull">Happy birthday, my love.<br>And every year, I'm with you.</p>
-      <p class="sign">&mdash; Yassin</p>
+      <p class="lp">Happy Birthday to my beautiful Rose ❤️🌹</p>
+      <p class="lp">I honestly don't even know where to start, because no words could ever be enough to describe how much you mean to me. Today is all about you, the most beautiful person in my life, and I just want you to know how incredibly lucky I feel to have you by my side.</p>
+      <p class="lp">You have no idea how much happiness you bring into my life just by being in it. Your smile, your laugh, your voice, the little things you do without even realizing how special they are to me… I love every single thing about you. You make my ordinary days feel special, and somehow, even the hardest days become easier just because I have you.</p>
+      <p class="lp">I hope this new year of your life brings you everything your heart wishes for and so much more. I hope you achieve every dream you've ever had, smile a little more every day, and never have a reason to doubt how amazing and special you are. You deserve all the happiness in this world, and if I could, I would make sure every single day of your life is as beautiful as you make mine.</p>
+      <p class="lp">I want you to know that I'm not just happy to celebrate your birthday with you. I'm excited about all the birthdays ahead of us, all the memories we're going to make, all the places we'll go, all the silly moments we'll laugh about, and all the little adventures that are still waiting for us. I want to be there for your happiest moments, but also for the difficult ones. I want to celebrate your victories, support you when things get hard, and remind you every single day how loved you are.</p>
+      <p class="lp">Thank you for being you, for coming into my life, and for making it so much more beautiful. I hope I can make you feel as loved, appreciated, and special as you make me feel. And I hope you never forget that you have someone who genuinely wants to see you happy, today and every day after.</p>
+      <p class="lp">Happy Birthday once again, my Rose. ❤️</p>
+      <p class="lp">I love you more than I could ever put into words. You're my favorite person, my sweetest blessing, and one of the best things that has ever happened to me.</p>
+      <p class="lp">Forever grateful for you, and forever choosing you. ❤️🌹</p>
     </div>
     <p class="scrollhint rv d5">keep scrolling</p>
     <button class="btn rv d5" data-next>Next</button>
@@ -642,7 +718,7 @@ var LINES=[
   'You are funnier than me. I have made peace with it.',
   'I want a lot more Decembers with you.'
 ];
-var POS=[[16,26],[80,18],[52,46],[22,74],[76,70]];
+var POS=[[15,20],[82,15],[50,80],[19,60],[80,58]];
 var skybox=$('#skybox'), skyLine=$('#skyLine'), skyCount=$('#skyCount'), skyNext=$('#skyNext'), found=0;
 LINES.forEach(function(txt,i){
   var b=document.createElement('button');
@@ -669,7 +745,7 @@ skyNext.addEventListener('click',function(){
     skyCount.style.color='rgba(232,196,121,.9)';
     return;
   }
-  go(7);
+  go(cur+1);
 });
 
 
@@ -725,3 +801,5 @@ var jump=location.search.match(/[?&]s=(\d+)/);
 go(jump?Math.min(N-1,parseInt(jump[1],10)):0);
 })();
 </script>
+</body>
+</html>
