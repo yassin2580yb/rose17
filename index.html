@@ -447,10 +447,10 @@ var COLS=['#e8c479','#f6e2b8','#e78fa4','#fff6e2','#d9a3b5'];
 function burst(n){
   n=n||110;
   for(var i=0;i<n;i++){
-    var a=Math.random()*Math.PI*2, sp=2.2+Math.random()*7.5;
+    var a=-Math.PI/2+(Math.random()-.5)*1.85, sp=5.5+Math.random()*8.5;
     parts.push({
-      x:W/2+(Math.random()-.5)*40, y:H*.44+(Math.random()-.5)*40,
-      vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-2.2,
+      x:W*(.5+(Math.random()-.5)*.38), y:H*.97,
+      vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
       r:2+Math.random()*5, rot:Math.random()*6.28, vr:(Math.random()-.5)*.22,
       c:COLS[(Math.random()*COLS.length)|0], life:1, decay:.0045+Math.random()*.005,
       shape:Math.random()<.42?'petal':'spark'
@@ -489,7 +489,7 @@ function go(i){
   prog.style.width=(i/(N-1)*100)+'%';
   if(i===0){ skyLevel=.7; }
   if(i===1){ skyLevel=.35; }
-  if(i===2){ skyLevel=.85; burst(150); chime(); }
+  if(i===2){ skyLevel=.85; burst(170); chime(); $$('video').forEach(function(v){ try{ v.load(); }catch(e){} }); }
   if(i===3){ skyLevel=.5; playAllMuted(); }
   if(i===4||i===5){ skyLevel=.28; }
   if(i===6){ skyLevel=.95; }
