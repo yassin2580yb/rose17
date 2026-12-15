@@ -180,6 +180,20 @@ html.static *,html.static *::before,html.static *::after{animation:none!importan
 html.static .rv,html.static .hb span,html.static .ilu,html.static .line{opacity:1!important;transform:none!important}
 html.static .rose .petal{transform:scale(1)!important;opacity:1!important}
 html.static #prog{width:100%!important}
+
+/* letter */
+.scene.scroll{justify-content:flex-start}
+.scene.scroll .wrap{margin:0 auto;padding:26px 0 90px;max-width:400px}
+.letter{dir:rtl;text-align:right;width:100%}
+.letter .lhead{font-family:var(--serif);font-size:clamp(26px,8vw,34px);line-height:1.35;color:var(--gold-soft);margin:0 0 6px}
+.letter .ldate{font-size:11px;color:rgba(232,196,121,.6);letter-spacing:.05em;margin:0 0 26px}
+.letter p{font-size:16.5px;line-height:2.05;color:rgba(247,240,231,.82);margin:0 0 20px;max-width:none}
+.letter.reveal p.lp{opacity:.18;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.letter.reveal p.lp.seen{opacity:1;transform:none}
+.letter .pull{font-family:var(--serif);font-size:clamp(20px,6vw,25px);line-height:1.75;color:var(--cream);
+  margin:34px 0;padding:22px 18px;border-top:1px solid rgba(232,196,121,.22);border-bottom:1px solid rgba(232,196,121,.22)}
+.letter .sign{font-family:var(--serif);font-size:17px;color:var(--gold-soft);margin-top:28px;text-align:left}
+.scrollhint{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,240,231,.35);margin-top:24px}
 @media (max-height:720px){
   .frame{max-width:min(74vw,268px)}
   .big{font-size:clamp(22px,6.4vw,28px);margin-top:10px}
@@ -288,17 +302,12 @@ html.static #prog{width:100%!important}
     <div class="cards rv d2">
       <div class="card" data-v="v1.mp4">
         <video src="v1.mp4#t=0.4" playsinline webkit-playsinline muted loop preload="auto" disablepictureinpicture></video>
-        <div class="sound">♪</div>
-        <div class="cap">You, refusing to be normal on a random night.</div>
       </div>
       <div class="card" data-v="v2.mp4">
         <video src="v2.mp4#t=0.2" playsinline webkit-playsinline muted loop preload="auto" disablepictureinpicture></video>
-        <div class="sound">♪</div>
-        <div class="cap">Me, thinking I'm being subtle about you.</div>
       </div>
     </div>
     <p class="rv d3" style="margin-top:20px">It's my favourite thing about us.</p>
-    <p class="small rv d4">tap a video for sound</p>
     <button class="btn rv d5" data-next>Next</button>
   </div>
 </section>
@@ -322,6 +331,38 @@ html.static #prog{width:100%!important}
     </div>
     <p class="rv d2" style="margin-top:26px">And this one, because you look at me like that and I forget what I was saying.</p>
     <button class="btn rv d3" data-next>Next</button>
+  </div>
+</section>
+
+
+<section class="scene" id="s8">
+  <div class="wrap">
+    <p class="eyebrow rv">And then</p>
+    <h2 class="rv d1" style="font-size:clamp(28px,8.6vw,38px)">There are things<br>I can't say<br><em>out loud.</em></h2>
+    <p class="rv d3">So I wrote them down.</p>
+    <button class="btn rv d4" data-next>Read them</button>
+  </div>
+</section>
+
+<section class="scene scroll" id="s9">
+  <div class="wrap">
+    <div class="letter">
+      <p class="lhead">كل سنة وانتي طيبة يا روز</p>
+      <p class="ldate">١٧ ديسمبر ٢٠٢٦</p>
+      <p class="lp">النهارده يومك، وأنا مش عارف أقول الكلام ده وأنا باصص في عينيك، فقولته هنا بدالي.</p>
+      <p class="lp">من ٢٠ يناير ٢٠٢٣ وأنا عندي حاجة ثابتة في حياتي. حاجة مش بتتغير لما اليوم يبوظ، ولا لما الدنيا تزنق، ولا لما نتخانق ونسكت ساعتين. إنك موجودة.</p>
+      <p class="lp">أنا مش من الناس اللي بيفتكروا التواريخ، بس أنا فاكر أول يوم، وفاكر إني مشيت بعده وأنا حاسس إن حاجة اتظبطت فيا. ومن ساعتها وأنا بعرف إن يومي لازم تكوني فيه، حتى لو اليوم ده كله مشاغل وكلام وشغل.</p>
+      <p class="lp">وفي ٢٠ مايو ٢٠٢٣ كنا في أسانسير، وفيه كوباية قهوة، ومرايا، ومفيش أي حاجة مهمة حصلت. وأنا لحد دلوقتي بقول إنه أحسن يوم في حياتي، وده مش مبالغة. ده لأني كنت واقف جنبك وبس.</p>
+      <p class="pull">إنتي مش حاجة حلوة حصلتلي. إنتي البيت اللي برجعله.</p>
+      <p class="lp">إنتي خدتي مني حاجات كتير من غير ما تطلبيها: القلق الزيادة، وإحساس إني لازم أكون كامل طول الوقت، وإني أشرح نفسي لكل حد. معاكي بقيت نسخة أهدى مني، وأنا بحب النسخة دي أكتر.</p>
+      <p class="lp">وإحنا الاتنين مش ناس جدّية، وده أحب حاجة فينا. بنعمل حاجات ملهاش لازمة، وبنضحك على حاجات محدش هيفهمها، وبنصوّر نفسنا بفلاتر سخيفة في نص الليل. وأنا عايز أفضل أعمل الحاجات دي معاكي لسنين.</p>
+      <p class="lp">السنة اللي جاية عايزهالك حاجات بسيطة: نوم كفاية، وضحك أكتر من السنة اللي فاتت، ويوم واحد على الأقل في الأسبوع ميكونش مطلوب منك فيه حاجة. وعايز أكون أنا أول واحد تعمليه معاه.</p>
+      <p class="lp">ولو في يوم حسيتي إنك لوحدك في حاجة، أنا موجود. مش عشان أصلّح، بس عشان أقف جنبك وأنا ساكت.</p>
+      <p class="pull">كل سنة وانتي طيبة يا حبيبتي.<br>وكل سنة وأنا معاك.</p>
+      <p class="sign">— ياسين</p>
+    </div>
+    <p class="scrollhint rv d5">keep scrolling</p>
+    <button class="btn rv d5" data-next>Next</button>
   </div>
 </section>
 
@@ -487,13 +528,16 @@ function go(i){
   cur=i;
   scenes.forEach(function(s,k){ s.classList.toggle('on',k===i); });
   prog.style.width=(i/(N-1)*100)+'%';
-  if(i===0){ skyLevel=.7; }
-  if(i===1){ skyLevel=.35; }
-  if(i===2){ skyLevel=.85; burst(170); chime(); $$('video').forEach(function(v){ try{ v.load(); }catch(e){} }); }
-  if(i===3){ skyLevel=.5; playAllMuted(); }
-  if(i===4||i===5){ skyLevel=.28; }
-  if(i===6){ skyLevel=.95; }
-  if(i===7){ skyLevel=.55; }
+  var sid=scenes[i].id;
+  if(sid==='s0'){ skyLevel=.7; }
+  if(sid==='s1'){ skyLevel=.35; }
+  if(sid==='s2'){ skyLevel=.85; burst(170); chime(); $$('video').forEach(function(v){ try{ v.load(); }catch(e){} }); }
+  if(sid==='s3'){ skyLevel=.5; playAllMuted(); }
+  if(sid==='s4'||sid==='s5'){ skyLevel=.28; }
+  if(sid==='s8'){ skyLevel=.7; }
+  if(sid==='s9'){ skyLevel=.3; }
+  if(sid==='s6'){ skyLevel=.95; }
+  if(sid==='s7'){ skyLevel=.55; }
   var sc=scenes[i]; if(sc) sc.scrollTop=0;
 }
 
@@ -591,22 +635,7 @@ function playAllMuted(){
     v.muted=true; v.play().catch(function(){});
   });
 }
-$$('.card').forEach(function(c){
-  var v=$('video',c);
-  c.addEventListener('click',function(){
-    var on=!c.classList.contains('playing');
-    $$('.card').forEach(function(o){
-      if(o!==c){ o.classList.remove('playing'); $('video',o).muted=true; }
-    });
-    if(on){
-      c.classList.add('playing'); v.muted=false; v.currentTime=0;
-      v.play().catch(function(){});
-      tick();
-    } else {
-      c.classList.remove('playing'); v.muted=true;
-    }
-  });
-});
+$$('.card video').forEach(function(v){ v.muted=true; v.setAttribute('muted',''); v.play().catch(function(){}); });
 
 /* ---------- constellation ---------- */
 var LINES=[
@@ -645,6 +674,23 @@ skyNext.addEventListener('click',function(){
   }
   go(7);
 });
+
+
+/* ---------- letter reveal ---------- */
+var lscene=$('#s9');
+if(lscene && 'IntersectionObserver' in window){
+  var lps=$$('#s9 .lp');
+  var letterBox=$('#s9 .letter');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('seen'); } });
+  },{root:lscene,threshold:.25});
+  if(letterBox) letterBox.classList.add('reveal');
+  lps.forEach(function(p){ io.observe(p); });
+  lscene.addEventListener('scroll',function(){
+    var h=$('#s9 .scrollhint');
+    if(h && lscene.scrollTop>40){ h.style.opacity='0'; }
+  });
+}
 
 /* ---------- finale ---------- */
 var rosewrap=$('#rosewrap'), ilu=$('#ilu'), bloomed=false, holdT=null;
