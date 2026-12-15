@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="gated">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
@@ -275,6 +275,43 @@ html.static .s0ring circle{stroke-dashoffset:0!important}
   .rosewrap{width:min(30vw,100px)}
   .scrollhint{margin-top:16px}
 }
+
+/* ---------- countdown gate ---------- */
+#gate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 26px) 22px calc(env(safe-area-inset-bottom) + 26px);
+  background:
+    radial-gradient(78% 46% at 50% 38%,rgba(232,196,121,.13),transparent 70%),
+    radial-gradient(60% 40% at 50% 102%,rgba(231,143,164,.09),transparent 72%),
+    #060505;
+  transition:opacity .9s ease,visibility .9s ease}
+#gate.out{opacity:0;visibility:hidden}
+.gate-in{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.g-eyebrow{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(232,196,121,.82);margin:0 0 26px}
+.g-line{font-family:var(--serif);font-size:clamp(18px,6.2vw,27px);line-height:1.2;letter-spacing:-.01em;color:var(--cream);margin:0 0 32px;text-wrap:balance}
+.g-line em{font-style:italic;color:var(--gold)}
+.g-clock{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,2vw,12px);margin:0}
+.g-unit{display:flex;flex-direction:column;align-items:center;min-width:clamp(54px,17.5vw,84px)}
+.g-num{font-family:var(--serif);font-size:clamp(38px,15vw,62px);line-height:.9;color:var(--gold);
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  text-shadow:0 0 28px rgba(232,196,121,.30)}
+.g-sep{font-family:var(--serif);font-size:clamp(26px,9.6vw,42px);line-height:1;color:rgba(232,196,121,.32);padding-top:clamp(2px,1.4vw,7px)}
+.g-lab{font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(247,240,231,.42);margin-top:14px}
+.g-hair{width:100%;max-width:230px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,196,121,.38),transparent);margin:28px 0 18px}
+.g-date{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(247,240,231,.55)}
+.g-note{font-size:11.5px;letter-spacing:.02em;color:rgba(247,240,231,.42);margin:18px 0 0;max-width:250px;line-height:1.55}
+#gS.pulse{animation:gpulse .65s ease}
+@keyframes gpulse{0%{opacity:.5;transform:translateY(1px)}100%{opacity:1;transform:none}}
+html.gated #deck{opacity:0;visibility:hidden}
+html.gated #s0 *{animation-play-state:paused!important}
+html.gated body{overflow:hidden}
+@media (max-height:620px){
+  .g-eyebrow{margin-bottom:15px}
+  .g-line{font-size:19px;margin-bottom:18px}
+  .g-num{font-size:clamp(32px,12.6vw,46px)}
+  .g-lab{margin-top:10px}
+  .g-hair{margin:16px 0 12px}
+  .g-note{margin-top:12px}
+}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -285,6 +322,23 @@ html.static .s0ring circle{stroke-dashoffset:0!important}
 <div class="grain"></div>
 <canvas id="fx"></canvas>
 <div id="prog"></div>
+
+<div id="gate">
+  <div class="gate-in">
+    <div class="g-eyebrow">For Rose</div>
+    <p class="g-line">Something is waiting for you.<br><em>Almost time.</em></p>
+    <div class="g-clock">
+      <div class="g-unit"><span class="g-num" id="gH">--</span><span class="g-lab">hours</span></div>
+      <div class="g-sep">:</div>
+      <div class="g-unit"><span class="g-num" id="gM">--</span><span class="g-lab">minutes</span></div>
+      <div class="g-sep">:</div>
+      <div class="g-unit"><span class="g-num" id="gS">--</span><span class="g-lab">seconds</span></div>
+    </div>
+    <div class="g-hair"></div>
+    <div class="g-date">17 December</div>
+    <p class="g-note">It opens by itself at midnight.</p>
+  </div>
+</div>
 
 <main id="deck">
 
@@ -793,12 +847,37 @@ document.addEventListener('visibilitychange',function(){
   else if(cur===3){ playAllMuted(); }
 });
 
+
+/* ---------- countdown gate ---------- */
+var TARGET=Date.parse('2026-12-17T00:00:00+02:00');
+var gate=$('#gate'), gH=$('#gH'), gM=$('#gM'), gS=$('#gS'), gateTimer=null, lastS=null, gateDone=false;
+function pad2(n){ return (n<10?'0':'')+n; }
+function gateUnlock(){
+  if(gateDone) return; gateDone=true;
+  if(gateTimer){ clearInterval(gateTimer); gateTimer=null; }
+  document.documentElement.classList.remove('gated');
+  if(gate){ gate.classList.add('out'); setTimeout(function(){ gate.style.display='none'; }, 1000); }
+  go(jump?Math.min(N-1,parseInt(jump[1],10)):0);
+}
+function gateTick(){
+  var left=TARGET-Date.now();
+  if(left<=0){ gateUnlock(); return; }
+  var t=Math.floor(left/1000), hh=Math.floor(t/3600), mm=Math.floor(t%3600/60), ss=t%60;
+  if(gH) gH.textContent=pad2(hh);
+  if(gM) gM.textContent=pad2(mm);
+  if(gS && ss!==lastS){ gS.textContent=pad2(ss); gS.classList.remove('pulse'); void gS.offsetWidth; gS.classList.add('pulse'); lastS=ss; }
+}
+document.addEventListener('visibilitychange',function(){ if(!document.hidden && !gateDone) gateTick(); });
+window.addEventListener('pageshow',function(){ if(!gateDone) gateTick(); });
+
 /* ---------- boot ---------- */
 initSky();
 requestAnimationFrame(function(t){ lastT=t; loop(t); });
-if(/[?&]static=1/.test(location.search)){ document.documentElement.classList.add('static'); }
+var isStatic=/[?&]static=1/.test(location.search);
+if(isStatic){ document.documentElement.classList.add('static'); }
 var jump=location.search.match(/[?&]s=(\d+)/);
-go(jump?Math.min(N-1,parseInt(jump[1],10)):0);
+if(isStatic || isNaN(TARGET) || Date.now()>=TARGET){ document.documentElement.classList.remove('gated'); go(jump?Math.min(N-1,parseInt(jump[1],10)):0); }
+else { gateTick(); gateTimer=setInterval(gateTick,250); }
 })();
 </script>
 </body>
